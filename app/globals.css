@@ -723,3 +723,9 @@ html,body,#root{background:linear-gradient(180deg,var(--hiu-paper) 0%,var(--hiu-
 }
 @media(max-width:767px){.studio .control-dock .slider-endpoints{display:none!important}}
 @media(max-width:767px){.studio.layout-desktop .layers-panel,.studio.layout-desktop .layers-panel.mobile-open{left:12px!important;right:auto!important;width:min(264px,calc(100vw - 24px))!important}}
+
+@media(max-width:767px){
+  .acupuncture-lab :is(.lab-tabs button,.lab-chips button,.lab-formula-points li button,.lab-details summary,.lab-primary,.lab-row>button,.lab-options button){min-height:44px}
+  .acupuncture-lab .lab-chips{gap:6px}
+  .acupuncture-lab .lab-steps li{min-height:24px}
+}

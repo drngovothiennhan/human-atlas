@@ -92,3 +92,14 @@ test('error reload button keeps a 44px touch target on mobile',async()=>{
   assert.ok(page.includes('role="alert"'),'error state must announce itself');
   assert.match(css,/\.error button\{[^}]*min-height:44px/);
 });
+
+
+test('acupuncture lab controls reach 44px touch targets on mobile',async()=>{
+  const css=await readFile(new URL('../app/globals.css',import.meta.url),'utf8');
+  const mobile=css.match(/@media\(max-width:767px\)\{\s*\.acupuncture-lab :is\(\.lab-tabs button[^}]*\}/);
+  assert.ok(mobile,'mobile lab touch-target rule missing');
+  for(const selector of ['.lab-tabs button','.lab-chips button','.lab-formula-points li button','.lab-details summary','.lab-primary']){
+    assert.ok(mobile[0].includes(selector),`${selector} missing from mobile touch-target rule`);
+  }
+  assert.match(mobile[0],/min-height:44px/);
+});
